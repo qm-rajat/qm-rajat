@@ -19,5 +19,5 @@ Card stats are **static** (baked in July 2026). To refresh them, edit the values
 
 1. Verify the email `rajatkudash.2004@gmail.com` — looks like it may be a typo for `kumardash`.
 2. Deploy your own `github-readme-stats` + `github-profile-trophy` forks to Vercel and update the `qmrajat-stats` / `qmrajat-trophies` URLs, or the telemetry section stays 503.
-3. Add `METRICS_TOKEN` secret and run each workflow once to populate `metrics/` and the `output` branch (snake + metrics 404 until then).
+3. Create a classic GitHub personal access token for metrics API reads, then add it under **Settings → Secrets and variables → Actions** as `METRICS_TOKEN`. Use `public_repo` for public repositories (or `repo` if metrics should include private repositories); never paste the token into source code or share it. The workflow uses `GITHUB_TOKEN` separately to commit generated SVGs. Run **Metrics** and **Generate Contribution Snake** once to populate their outputs.
 4. Optional: swap the plain-text default credentials in the Dash_Poultry and TableServe READMEs for "see setup.sql".
